@@ -10,8 +10,8 @@ Up to **40% of SaaS customer cancellations are involuntary** (e.g., expired card
 
 **RecoverAI** intercepts Razorpay `payment.failed` webhooks in real time, predicts optimal retry timing via AI logic, and auto-engages customers through interactive WhatsApp flows featuring 1-tap UPI payment links.
 
-* **Total Recovered ARR:** ₹30.69L+
-* **Subscriptions Rescued:** 150+
+* **Total Recovered ARR:** ₹29.69L+
+* **Subscriptions Rescued:** 148+
 * **Recovery Yield Rate:** 116.51% (vs 28% standard retry baseline)
 
 ---
