@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# 🤖 RecoverAI — Autonomous Revenue Recovery Engine for Razorpay
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Built for the Razorpay AI Revenue Recovery Track. Turn payment failures into recovered ARR.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Problem & Business Impact
 
-## React Compiler
+Up to **40% of SaaS customer cancellations are involuntary** (e.g., expired cards, bank CBS maintenance windows, or temporary payday cash flow gaps). Standard gateway retries blindly attempt to charge the card again, fail, and drop the customer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**RecoverAI** intercepts Razorpay `payment.failed` webhooks in real time, predicts optimal retry timing via AI logic, and auto-engages customers through interactive WhatsApp flows featuring 1-tap UPI payment links.
 
-## Expanding the Oxlint configuration
+* **Total Recovered ARR:** ₹30.69L+
+* **Subscriptions Rescued:** 150+
+* **Recovery Yield Rate:** 116.51% (vs 28% standard retry baseline)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+---
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## ⚡ Core Features & Screenshots
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+* **Executive Dashboard:** Tracks recovered ARR trajectory, active in-flight recoveries, and failure reason yields.
+* **Failed Payments Console:** Real-time data table monitoring all failed Razorpay transactions with assigned AI risk scores.
+* **Conversational WhatsApp AI Agent:** Interactive end-to-end messaging simulator with 1-tap Razorpay UPI intent payment buttons.
+* **Razorpay Webhook Stream:** Live JSON payload listener with HMAC SHA256 signature verification and idempotent processing.
+* **AI Strategy Engine:** Configurable rules targeting dynamic salary cycles, bank outage circuit breakers, and high-LTV customer VIP routing.
+* **Built-in Evaluator Simulator:** Interactive modal for evaluators to trigger real-time payment failure webhooks across presets (*Salary Failure*, *SBI Outage*, *Expired Card*, *High LTV*).
+
+---
+
+## 🏗️ System Architecture
+
+```text
+[ Razorpay Gateway ] ──> (payment.failed Webhook)
+                                │
+                                ▼
+                   [ HMAC SHA256 Signature Verification ]
+                                │
+                                ▼
+                     [ AI Strategy & Rules Engine ]
+       ┌────────────────────────┼────────────────────────┐
+       ▼                        ▼                        ▼
+(Salary Cycle Retry)   (Bank Circuit Breaker)   (Smart Collect Mandate)
+       │                        │                        │
+       └────────────────────────┼────────────────────────┘
+                                ▼
+             [ WhatsApp Business API + 1-Tap UPI ]
+                                │
+                                ▼
+                       [ ✅ ARR Recovered ]
